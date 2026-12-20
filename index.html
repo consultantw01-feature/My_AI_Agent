@@ -100,7 +100,7 @@ main>h1{text-align:center}.hero-body h3{font-size:20px;margin:22px 0 6px}.hero-b
 
 <div class="stack" role="img" aria-label="五層系統架構">
 <div class="layer l-cloud"><b>雲端推理</b><span>Claude Desktop、Perplexity：難題推理、大型重構、即時搜尋</span></div>
-<div class="layer l-mcp"><b>工具整合（MCP）</b><span>lmstudio-bridge、cli-commander、自建 web-search / file-search / 知識庫</span></div>
+<div class="layer l-mcp"><b>工具整合（MCP）</b><span>lmstudio-bridge、cli-commander、auto-gen mcp tool / 知識庫</span></div>
 <div class="layer l-local"><b>本機推理</b><span>LM Studio 掛載 Gemma 4（26B / 31B）、Qwen：低延遲、高隱私、零邊際成本</span></div>
 <div class="layer l-hw"><b>硬體</b><span>MacBook Pro（36G）</span></div>
 </div>
@@ -136,15 +136,18 @@ main>h1{text-align:center}.hero-body h3{font-size:20px;margin:22px 0 6px}.hero-b
 <article class="work s-int">
 <h3>本機小模型派工系統<span class="badge">系統架構・已實測</span></h3>
 <p>Claude 透過 lmstudio-bridge 把低風險任務外包給本機小模型，並依任務類型指定模型、是否開啟推理與驗收方式。</p>
-<div class="chips"><i>LM Studio</i><i>MCP</i><i>Gemma 4</i><i>Qwen</i><i>節省 token</i></div>
+<div class="chips"><i>LM Studio</i><i>MCP</i><i>Gemma 4</i><i>Qwen</i><i>Whisper</i><i>節省 token</i></div>
 <details class="more"><summary><span class="o">展開細節</span><span class="c">收合細節</span></summary>
 <p>完成三模型對測。</p>
 <div class="scroll"><table>
 <tr><th>模型</th><th>速度（token/秒）</th><th>文書處理</th><th>定位</th></tr>
 <tr><td>gemma-4-26b-a4b-qat</td><td>約 74–93</td><td>6/6</td><td>首選，日常任務</td></tr>
 <tr><td>gemma-4-31b</td><td>約 14–15</td><td>6/6</td><td>多題推理與 Verilog 備援</td></tr>
-<tr><td>qwen3.8-27b</td><td>約 20–23</td><td>6/6</td><td>備援，未勝過 Gemma</td></tr>
+<tr><td>qwen3.8-27b</td><td>約 20–23</td><td>6/6</td><td>快速分析圖片</td></tr>
+<tr><td>qwen3-4b</td><td>—</td><td>—</td><td>基礎檔案資源搜索</td></tr>
+<tr><td>whisper-large-v3-turbo</td><td>—</td><td>—</td><td>用於 Edge STT（語音轉文字）</td></tr>
 </table></div>
+<div class="meta">「—」表示未列入此次對測。</div>
 <details><summary>派工原則</summary>
 <p>欄位抽取、分類、短摘要、中翻 B2 英文與小型 Python 函式交給 26B；多題合併推理用 31B 或拆成單題；架構決策與最終審查不外包。寫程式與計算不關推理，重要數字用程式複算。</p></details>
 <details open><summary>節省 token 的好處</summary>
@@ -155,23 +158,23 @@ main>h1{text-align:center}.hero-body h3{font-size:20px;margin:22px 0 6px}.hero-b
 
 <article class="work s-skill">
 <h3>MyAISkill 技能模組庫<span class="badge">技能模組</span></h3>
-<p>把重複性工作封裝成可重用的技能與提示詞，涵蓋文件轉換、翻譯、稽核與交接。</p>
+<p>把重複性工作封裝成可重用的技能與提示詞，涵蓋工具與派工、記憶與交接、領域 Agent 專用、知識庫素材準備與其他輔助技能。</p>
 <details class="more"><summary><span class="o">展開細節</span><span class="c">收合細節</span></summary>
 <p>全庫 394 個檔案、331.7 MB，其中 147 個依命名前綴分類：技能 73、系統提示詞 44、參考文件 20、其他 10。全量 MD5 驗證後有 345 份唯一內容，35 組同名檔案內容完全一致，沒有版本分歧。</p>
 <div class="meta"><b>建構 Agent 優先（依用途分組）</b></div>
-<div class="meta">工具與派工：透過 MCP（cli-commander、lmstudio-bridge）</div>
-<div class="chips"><i>cli-file-ai-tagger</i></div>
+<div class="meta">工具與派工：透過 MCP</div>
+<div class="chips"><i>cli-commander</i><i>lmstudio-bridge</i></div>
 <div class="meta">記憶與交接</div>
 <div class="chips"><i>session-summary-handoff</i></div>
 <div class="meta">領域 Agent 專用</div>
-<div class="chips"><i>verilog-rtl-coding-style</i></div>
+<div class="chips"><i>verilog-rtl-coding-style</i><i>python_mcp_server_gen_prompt_v2</i></div>
 <div class="meta">知識庫素材準備</div>
-<div class="chips"><i>pdf-to-md-v2</i></div>
+<div class="chips"><i>pdf-to-md-v2</i><i>notebooklm_yaml_pptx</i><i>image-content-analysis</i></div>
 <div class="meta"><b>其他技能</b></div>
-<div class="chips"><i>show-me</i></div>
+<div class="chips"><i>show-me</i><i>flowchart</i><i>web-search</i></div>
 <div class="meta"><b>素材庫分類（檔案數）</b></div>
 <div class="chips"><i>素材庫 196</i><i>NotebookLM 53</i><i>專案部署 39</i><i>原則與框架 24</i><i>Claude 部署 20</i><i>開發 20</i><i>Perplexity 17</i><i>SLM 12</i><i>Copilot 4</i></div>
-<div class="meta">資料來源：MyAISkill_library 盤點報告（全量掃描）。技能名稱取自目前 Claude 環境。</div></details>
+<div class="meta">資料來源：MyAISkill_library 盤點報告（全量掃描）。</div></details>
 </article>
 
 <article class="work s-plan">
